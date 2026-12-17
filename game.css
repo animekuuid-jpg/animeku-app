@@ -1,0 +1,91 @@
+* {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0e5c8f;
+      font-family: 'Nunito', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: #0e5c8f;
+      touch-action: none;
+    }
+    .wood-panel {
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e9ce 100%);
+      border: 2px solid #5c3a21;
+      color: #4a2e16;
+      box-shadow: 0 2.5px 0 #361d0b, inset 0 1px 0 #ffffff;
+    }
+    .hud-pill-btn {
+      background: linear-gradient(180deg, #fffdf7 0%, #f3e2be 100%);
+      border: 2px solid #5c3a21;
+      color: #4a2e16;
+      box-shadow: 0 2px 0 #361d0b, inset 0 1px 0 #ffffff;
+    }
+    .game-btn {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.1s ease;
+    }
+    .game-btn:active {
+      transform: translateY(2px) scale(0.96);
+    }
+    .scrollable-panel {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    @keyframes pulseStrike {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.9), 0 4px 0 #7f1d1d; }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(250, 204, 21, 0), 0 4px 0 #7f1d1d; }
+    }
+    .btn-strike-alert {
+      animation: pulseStrike 0.5s infinite;
+    }
+  
+
+@container stage (max-width: 800px) {
+  #btn-camera, #btn-test-strike, #btn-hide-hud { display: none !important; }
+  #joystick-zone { width: 76px !important; height: 76px !important; }
+  #joystick-knob { width: 30px !important; height: 30px !important; }
+  #hb-rod, #hb-bait, #hb-bag, #hb-shop, #hb-char { width: 34px !important; height: 34px !important; }
+  #hud > div:last-child > div:first-child { margin-left: 0 !important; }
+  #btn-fish-action { width: 60px !important; height: 60px !important; } #hud > div:last-child { gap: 4px !important; } #joystick-zone { width: 70px !important; height: 70px !important; }
+  #btn-fish-action #fish-btn-label { font-size: 9px !important; }
+  #btn-npc-talk { padding: 6px 8px !important; font-size: 10px !important; }
+}
+
+
+  html, body { background: #000 !important; }
+  #stage {
+    position: fixed; left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    width: 100dvw; height: 100dvh;
+    overflow: hidden;
+    background: #0e5c8f;
+    container-type: inline-size;
+    container-name: stage;
+  }
+  #strike-cutscene { width: 100% !important; height: 100% !important; }
+  #rotate-hint {
+    display: none; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    z-index: 60; pointer-events: none; white-space: nowrap;
+    background: rgba(69, 39, 18, 0.9); color: #fef3c7; border: 2px solid #fde68a;
+    border-radius: 999px; padding: 4px 12px; font: 800 11px Nunito, sans-serif;
+  }
+  @media (orientation: portrait) { #rotate-hint { display: block; } }
+
+#hotbar { display: none !important; }
