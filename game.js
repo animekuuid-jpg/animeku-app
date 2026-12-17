@@ -374,7 +374,7 @@ window.__runGame(() => {
             syncHud();
           } catch (e) { console.error('Gagal memuat sprite Neko:', e); }
         };
-        im.src = 'assets/neko_sheet.png';
+        im.src = 'aseets/neko_sheet.png';
       })();
 
       // Sprite kimono (depan, samping, belakang). Dimuat sekali saat game dibuka.
@@ -382,7 +382,7 @@ window.__runGame(() => {
       (function loadCostumeSprites() {
         ['depan', 'samping', 'belakang'].forEach(function (k) {
           const im = new Image();
-          im.src = 'assets/costom/kimono_' + k + '.png';
+          im.src = 'aseets/costom/kimono_' + k + '.png';
           im.onerror = function () {
             if (!window.__kimonoWarned) { window.__kimonoWarned = true; showToast('Gambar kimono tidak terbaca: ' + im.src); }
           };
@@ -510,8 +510,58 @@ window.__runGame(() => {
         }
       }
 
+      // Miko versi pixel art (16 x 23 piksel). Warna baju mengikuti kostum.
+      const MIKO_PIXEL_MAP = [
+        "....OOOOOOOO....",
+        "...OHHHHHHHHO...",
+        "..OHHHHHHHHHHO..",
+        "..OHHHHHHHHHHO..",
+        "..OHHSSSSSSSHHO.",
+        "..OHSSSSSSSSSHO.",
+        "..OHSEESSSEESHO.",
+        "..OHSSSSSSSSSHO.",
+        "..OHHSSSSSSSHHO.",
+        "...OOSSSSSSSOO..",
+        "...OWWSSSSSWWO..",
+        "..OWWWYYYYYWWWO.",
+        "..ORRRWWWWWRRRO.",
+        ".ORRRRRRRRRRRRO.",
+        ".ORRRRRRYRRRRRO.",
+        ".ORRRRRRRRRRRRO.",
+        ".ORRRRRYYYRRRRO.",
+        ".ORRRRRRRRRRRRO.",
+        "..ORRRRRRRRRRO..",
+        "...OLLO...OLLO..",
+        "...OLLO...OLLO..",
+        "...OFFO...OFFO..",
+        "..OFFFO...OFFFO.",
+      ];
+      function drawPixelMiko(c, x, y, scale, dir, walkPhase, outfitObj) {
+        const outfit = outfitObj || COSTUME_CATALOG[0];
+        const pal = {
+          O: '#3b1826', H: '#facc15', S: '#fde6d8', E: '#1e293b', L: '#fde6d8',
+          R: outfit.primary, W: outfit.secondary, Y: outfit.accent, F: '#7f1d1d'
+        };
+        const isMoving = Math.abs(walkPhase) > 0.05;
+        const bob = isMoving ? Math.abs(Math.sin(walkPhase)) * -2 : 0;
+        c.save();
+        c.translate(x, y + bob);
+        c.scale(scale, scale);
+        const P = 3;
+        MIKO_PIXEL_MAP.forEach(function (row, r) {
+          for (let col = 0; col < row.length; col++) {
+            const ch = row[col];
+            if (ch === '.') continue;
+            c.fillStyle = pal[ch] || '#000';
+            c.fillRect((col - 8) * P, (r - 23) * P, P, P);
+          }
+        });
+        c.restore();
+      }
+
       // Crisp articulated Chibi character renderer (Yae Miko & Miko Default)
       function drawChibiPose(c, x, y, scale, charType, dir, walkPhase, fishingPhase, outfitObj, fishObj = null, hairOverride = null) {
+        if (charType === 'miko') { drawPixelMiko(c, x, y, scale, dir, walkPhase, outfitObj); return; }
         c.save();
         c.translate(x, y);
         c.scale(scale, scale);
@@ -2021,11 +2071,7 @@ window.__runGame(() => {
                 <span class="bg-pink-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">Sakura</span>
                 <h4 class="font-bold text-xs text-pink-950 mt-0.5">Sakura Miko</h4>
               </div>
-              <div data-action="select-char" data-id="yae" class="game-btn rounded-2xl border-2 ${state.characterId === 'yae' ? 'border-rose-600 bg-rose-50 ring-2 ring-rose-300' : 'border-[#5c3a21]/20 bg-white'} p-2 flex flex-col items-center text-center">
-                <canvas id="prev-char-yae" width="96" height="96" class="w-16 h-16 rounded-xl bg-rose-100/60 mb-1"></canvas>
-                <span class="bg-rose-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">Kitsune Chibi</span>
-                <h4 class="font-bold text-xs text-rose-950 mt-0.5">Yae Miko</h4>
-              </div>
+              
               <div data-action="select-char" data-id="miko" class="game-btn rounded-2xl border-2 ${state.characterId === 'miko' ? 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-300' : 'border-[#5c3a21]/20 bg-white'} p-2 flex flex-col items-center text-center">
                 <canvas id="prev-char-miko" width="96" height="96" class="w-16 h-16 rounded-xl bg-emerald-100/50 mb-1"></canvas>
                 <span class="bg-emerald-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">Default</span>
